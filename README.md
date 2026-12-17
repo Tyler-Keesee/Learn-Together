@@ -1,6 +1,6 @@
 # Learn Together
 
-> **Current build status (November 16, 2026):** The `main` branch is **not yet a verified clean clone/build**. CI found invalid SvelteKit configuration, Tailwind incompatibilities, missing or mismatched imports, and Svelte/TypeScript source errors. The proposed repairs are still under review in [PR #2](https://github.com/Tyler-Keesee/Learn-Together/pull/2); do not deploy this app or assume `npm run check` or `npm run build` passes until its CI is green. The setup instructions below are the intended steps, not proof that current `main` works.
+> **Build verification:** [PR #2](https://github.com/Tyler-Keesee/Learn-Together/pull/2) was merged into `main` (`6870a7ac2033`). Its [clean-clone CI run](https://github.com/Tyler-Keesee/Learn-Together/actions/runs/44126043581) passed `npm ci`, `npm run check` and `npm run build` on Windows and Linux using placeholder provider settings. This is build evidence only: live Supabase, Google OAuth, database operations, and production deployment remain unverified.
 
 
 ## Windows 11: reproducible setup (PowerShell)
@@ -40,7 +40,7 @@ notepad .env
 After saving `.env`:
 
 ```powershell
-npm run dev
+npm run dev -- --host 127.0.0.1
 ```
 
 Open **http://localhost:3000/** (port set in `vite.config.ts`). Stop with Ctrl+C. To check code before deploying:
@@ -73,8 +73,8 @@ A platform for collaborative learning where users can share tutorials, learn fro
 
 ### Prerequisites
 
-- Node.js 18.x or later
-- npm or yarn
+- Node.js 22 (the version exercised in CI)
+- npm (use the committed lockfile)
 - A Supabase account for the backend
 
 ### Installation
@@ -87,7 +87,7 @@ A platform for collaborative learning where users can share tutorials, learn fro
 
 2. Install dependencies:
    ```bash
-   npm install
+   npm ci
    ```
 
 3. **Set up environment variables**
@@ -107,7 +107,7 @@ A platform for collaborative learning where users can share tutorials, learn fro
 
 5. **Start the development server**
    ```bash
-   npm run dev
+   npm run dev -- --host 127.0.0.1
    ```
 
 6. **Open your browser**
@@ -167,10 +167,6 @@ GOOGLE_API_KEY=your_google_api_key
 
 ## Deployment
 
-### Vercel
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fyour-username%2Flearntogether&env=SUPABASE_URL,SUPABASE_ANON_KEY,GOOGLE_CLIENT_ID,GOOGLE_CLIENT_SECRET,GOOGLE_REDIRECT_URI,GOOGLE_API_KEY&project-name=learntogether&repository-name=learntogether)
-
 ### Deployment compatibility
 
 GitHub Pages can host only static assets and **cannot run this application's Google OAuth, Supabase session hooks, calendar APIs, or privileged database-migration endpoints**. The former automatic Pages deployment has therefore been replaced by a **build-verification-only** workflow. No live deployment is performed.
@@ -185,8 +181,7 @@ The `/api/migrate` and `/api/supabase/migrate` schema-changing endpoints now acc
 - [TypeScript](https://www.typescriptlang.org/)
 - [Tailwind CSS](https://tailwindcss.com/)
 - [Supabase](https://supabase.com/)
-- [GitHub Pages](https://pages.github.com/)
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+No standalone license file is currently checked into this repository. Do not assume redistribution rights from the previous README statement.
